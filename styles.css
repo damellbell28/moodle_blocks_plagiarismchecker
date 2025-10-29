@@ -1,0 +1,81 @@
+.ai-course-summarise-controls button.btn.btn-outline-secondary {
+    color: unset;
+}
+
+.ai-course-summarise-controls button.btn.btn-outline-secondary span.ai-course-summarise-sparkles-icon {
+    display: inline-block;
+}
+
+.ai-course-summarise-controls button.btn.btn-outline-secondary span.ai-course-summarise-sparkles-icon.white {
+    display: none;
+}
+
+.ai-course-summarise-controls button.btn.btn-outline-secondary:not([disabled]):hover {
+    color: #fff;
+}
+
+.ai-course-summarise-controls button.btn.btn-outline-secondary:not([disabled]):hover span.ai-course-summarise-sparkles-icon {
+    display: none;
+}
+
+.ai-course-summarise-controls button.btn.btn-outline-secondary:not([disabled]):hover span.ai-course-summarise-sparkles-icon.white {
+    display: inline-block;
+}
+
+.ai-course-summarise-controls button img.icon {
+    width: auto;
+    vertical-align: sub;
+}
+/* Plagiarism Checker Analysis Button Icon */
+.ai-course-summarise-btn .ai-course-summarise-icon {
+    transition: all 0.2s ease;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Swap icon on hover */
+.ai-course-summarise-btn:hover .ai-course-summarise-icon {
+    content: url('pix/sparkles-white.svg'); 
+}
+/* AI Log filter bar (compact, Moodle style) */
+.ai-log-filters {
+    gap: 0.75rem;
+}
+
+.ai-log-filters > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 150px;
+}
+
+.ailog-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.ailog-box {
+    flex: 1;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px;
+    background: #fdfdfd;
+}
+
+.ai-old { background: #ffecec; }
+.ai-new { background: #eaffea; }
+.ai-answers ul { margin: 0; padding-left: 20px; }
+
+table.generaltable th {
+    background: #f8f9fa;
+    font-weight: bold;
+}
+.badge{
+    font-size: 90%;
+}
+.badge-secondary {
+    color: #fff;
+}
+
+

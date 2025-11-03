@@ -4,15 +4,15 @@ defined('MOODLE_INTERNAL') || die();
 function block_plagiarismchecker_before_footer() {
     global $PAGE;
 
-    // Only inject on relevant pages
-    if (strpos($PAGE->pagetype, 'course-view') === false &&
-        strpos($PAGE->pagetype, 'mod-quiz') === false &&
+    // Only inject on quiz, assignment, or grading pages
+    if (strpos($PAGE->pagetype, 'mod-quiz') === false &&
         strpos($PAGE->pagetype, 'mod-assign') === false &&
         strpos($PAGE->pagetype, 'gradereport') === false) {
-        return;
+        return; // skip all other pages, including course-view
     }
 
-    $auto_show = get_config('block_plagiarismchecker', 'enabled') ? 'true' : 'false';
+    // Get the autoshowpanel setting (default to true)
+    $auto_show = get_config('block_plagiarismchecker', 'autoshowpanel') ? 'true' : 'false';
 
     $js = <<<JS
 (function(){
@@ -48,10 +48,9 @@ function block_plagiarismchecker_before_footer() {
             var btn=this;
             btn.disabled=true;
             btn.innerHTML='Scanning...';
-
             var texts=[];
 
-            // Collect typed or readonly essay answers
+            // Collect essay answers
             var selectors=[
                 'textarea[name^="answer"]',
                 'div[contenteditable]',

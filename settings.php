@@ -1,18 +1,22 @@
 <?php
-// settings.php - Plagiarism Checker block
 defined('MOODLE_INTERNAL') || die();
 
-if ($hassiteconfig) { // Only show to admins
+if ($hassiteconfig) {
 
-    // Create the settings page
+    // Create the settings page object
     $settings = new admin_settingpage(
-        'block_plagiarismchecker_settings',          // Internal name
-        get_string('pluginname', 'block_plagiarismchecker') // Page title
+        'block_plagiarismchecker_settings', // internal name, must be unique
+        get_string('pluginname', 'block_plagiarismchecker') // title
     );
 
-    // --- AI Configuration ---
+    // Add heading
+    $settings->add(new admin_setting_heading(
+        'block_plagiarismchecker_header',
+        get_string('block_plagiarismchecker_header', 'block_plagiarismchecker'),
+        ''
+    ));
 
-    // Deployment / Model Name
+    // Deployment name
     $settings->add(new admin_setting_configtext(
         'block_plagiarismchecker/deployment',
         get_string('setting_deployment', 'block_plagiarismchecker'),
@@ -21,7 +25,7 @@ if ($hassiteconfig) { // Only show to admins
         PARAM_ALPHANUMEXT
     ));
 
-    // API Version
+    // API version
     $settings->add(new admin_setting_configtext(
         'block_plagiarismchecker/apiversion',
         get_string('setting_apiversion', 'block_plagiarismchecker'),
@@ -30,7 +34,7 @@ if ($hassiteconfig) { // Only show to admins
         PARAM_ALPHANUMEXT
     ));
 
-    // System Instruction
+    // System instruction
     $settings->add(new admin_setting_configtextarea(
         'block_plagiarismchecker/systeminstruction',
         get_string('setting_systeminstruction', 'block_plagiarismchecker'),
@@ -39,14 +43,14 @@ if ($hassiteconfig) { // Only show to admins
         PARAM_RAW
     ));
 
-    // Automatically show scanner panel
+    // Autoshow panel checkbox
     $settings->add(new admin_setting_configcheckbox(
         'block_plagiarismchecker/autoshowpanel',
         get_string('autoshowpanel', 'block_plagiarismchecker'),
         get_string('autoshowpaneldesc', 'block_plagiarismchecker'),
-        1 // default checked
+        1
     ));
 
-    // Add the settings page under the "Blocks" category
+    // Add the settings page to the standard "Blocks" category
     $ADMIN->add('blocks', $settings);
 }
